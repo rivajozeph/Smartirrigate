@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results & Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h2 class="logo">SmartIrrigate 🌱</h2>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">Design</a></li>
+        <li><a href="results.html" class="active">Results</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-title">
+    <h1>Results & Analysis</h1>
+    <p>Automated vs. Manual Watering — measured results.</p>
+  </section>
+
+  <!-- Chart Section (simple CSS bar chart) -->
+  <section class="chart-section">
+    <h2>Water Usage Comparison (Litres / Week)</h2>
+    <div class="chart">
+      <div class="bar-group">
+        <div class="bar manual" style="height: 220px;">
+          <span>52 L</span>
+        </div>
+        <p>Manual</p>
+      </div>
+      <div class="bar-group">
+        <div class="bar auto" style="height: 142px;">
+          <span>33.7 L</span>
+        </div>
+        <p>Automated</p>
+      </div>
+    </div>
+    <p class="caption">→ 35.2% reduction in water consumption.</p>
+  </section>
+
+  <!-- Metric Cards -->
+  <section class="metrics">
+    <h2>System Test Results</h2>
+    <div class="metrics-grid">
+      <div class="metric-card pass">
+        <h3>Pressure Test</h3>
+        <p class="status">✅ PASS</p>
+        <p>Held 2.5 bar for 24h with no leakage.</p>
+      </div>
+      <div class="metric-card pass">
+        <h3>Load Test</h3>
+        <p class="status">✅ PASS</p>
+        <p>Pump ran continuously 8h with stable RPM.</p>
+      </div>
+      <div class="metric-card fail">
+        <h3>Battery Backup</h3>
+        <p class="status">⚠️ PARTIAL</p>
+        <p>Lasted 4.2h vs. target of 6h on backup.</p>
+      </div>
+      <div class="metric-card pass">
+        <h3>Network Uptime</h3>
+        <p class="status">✅ PASS</p>
+        <p>99.4% Wi-Fi uptime over 30 days.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

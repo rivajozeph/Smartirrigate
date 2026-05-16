@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resources & Contact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h2 class="logo">SmartIrrigate 🌱</h2>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html">Design</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="resources.html" class="active">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-title">
+    <h1>Resources & Contact</h1>
+    <p>Bill of Materials, source code, and downloads.</p>
+  </section>
+
+  <!-- BOM Table -->
+  <section class="bom">
+    <h2>Bill of Materials</h2>
+    <input type="text" id="search" placeholder="🔍 Search parts..." onkeyup="searchBOM()">
+    <table id="bom-table">
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>Qty</th>
+          <th>Cost (₹)</th>
+          <th>Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ESP32 DevKit V1</td><td>1</td><td>450</td><td><a href="#">Buy</a></td></tr>
+        <tr><td>Capacitive Soil Moisture Sensor</td><td>4</td><td>320</td><td><a href="#">Buy</a></td></tr>
+        <tr><td>12V Water Pump</td><td>1</td><td>280</td><td><a href="#">Buy</a></td></tr>
+        <tr><td>5V Relay Module</td><td>1</td><td>90</td><td><a href="#">Buy</a></td></tr>
+        <tr><td>Silicone Tubing (1m)</td><td>3</td><td>150</td><td><a href="#">Buy</a></td></tr>
+        <tr><td>12V Power Adapter</td><td>1</td><td>220</td><td><a href="#">Buy</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Code Snippet -->
+  <section class="code">
+    <h2>System Code (C++ / Arduino)</h2>
+    <pre><code>
+#include &lt;WiFi.h&gt;
+#include &lt;HTTPClient.h&gt;
+
+#define MOISTURE_PIN 34
+#define PUMP_PIN     26
+const int THRESHOLD = 450;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PUMP_PIN, OUTPUT);
+  WiFi.begin("SSID", "PASSWORD");
+}
+
+void loop() {
+  int moisture = analogRead(MOISTURE_PIN);
+  Serial.println(moisture);
+
+  if (moisture &gt; THRESHOLD &amp;&amp; !isRainingSoon()) {
+    digitalWrite(PUMP_PIN, HIGH);
+    delay(5000);
+    digitalWrite(PUMP_PIN, LOW);
+  }
+  delay(60000);
+}
+
+bool isRainingSoon() {
+  // call OpenWeather API ...
+  return false;
+}
+    </code></pre>
+  </section>
+
+  <!-- Downloads -->
+  <section class="downloads">
+    <h2>Downloads</h2>
+    <a href="#" class="btn">📄 Full Technical Report (PDF)</a>
+    <a href="#" class="btn">🛠️ CAD Files (.STL)</a>
+    <a href="#" class="btn">💻 Source Code (.ino)</a>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact">
+    <h2>Contact</h2>
+    <form onsubmit="submitForm(event)">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <p id="form-msg"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

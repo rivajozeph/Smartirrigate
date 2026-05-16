@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Design & Methodology</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h2 class="logo">SmartIrrigate 🌱</h2>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="design.html" class="active">Design</a></li>
+        <li><a href="results.html">Results</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-title">
+    <h1>Design & Methodology</h1>
+    <p>How the system was built — from CAD to circuits.</p>
+  </section>
+
+  <!-- Image Gallery -->
+  <section class="gallery">
+    <h2>Image Gallery</h2>
+    <p>Exploded views and 3D printing iterations of the prototype.</p>
+    <div class="gallery-grid">
+      <img src="https://media.istockphoto.com/id/1429073548/photo/smart-farming-concept-technology-icons-with-fragment-of-water-supply-system-for-young-of.jpg?s=612x612&w=0&k=20&c=so619xFlpLMOmMRTff3OgW8AjtZ1OIkVkaY2rffRfNg=" alt="Exploded view 1">
+      <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=400" alt="3D print iteration">
+      <img src="https://media.istockphoto.com/id/1481700724/photo/close-up-footage-of-a-modern-robotic-arm-picking-up-and-moving-a-microchip-engineer.jpg?s=170667a&w=0&k=20&c=KG_K3s17HO_VMVkQ8EAJZPFdlHNefQ-Bw2CM67yFfhI=" alt="Assembled prototype">
+      <img src="https://bluestem.ca/wp-content/uploads/2025/03/smart-irrigation-controller.jpg" alt="Sensor mounting">
+    </div>
+  </section>
+
+  <!-- Logic Flow -->
+  <section class="flow">
+    <h2>Logic Flow: Sensor → Pump</h2>
+    <p>Click on each step to learn more about the data flow.</p>
+    <div class="flow-diagram">
+      <div class="flow-step" onclick="showInfo('Soil moisture sensor reads volumetric water content every 5 seconds.')">
+        💧 Soil Sensor
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" onclick="showInfo('ESP32 fetches the local weather forecast via OpenWeather API.')">
+        📡 ESP32 + Weather API
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" onclick="showInfo('Decision engine combines moisture + forecast to decide watering.')">
+        🧠 Decision Logic
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step" onclick="showInfo('Relay activates the 12V water pump for the calculated duration.')">
+        🚿 Pump Output
+      </div>
+    </div>
+    <div id="info-box" class="info-box">Click a step above to see details.</div>
+  </section>
+
+  <!-- Schematics -->
+  <section class="schematics">
+    <h2>Wiring Schematics</h2>
+    <p>High-resolution circuit diagram used for electrical verification.</p>
+    <img src="https://tse2.mm.bing.net/th/id/OIP.gPsR4GIVp2ZYanz1oE5XAwHaEs?rs=1&pid=ImgDetMain&o=7&rm=3" class="schematic-img">
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
